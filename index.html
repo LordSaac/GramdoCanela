@@ -1,758 +1,476 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Viaje Gramado & Canela – Itinerario (Acordeón por hotel)</title>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Itinerario Gramado & Canela</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --card: rgba(255,255,255,0.06);
+    --card2: rgba(255,255,255,0.10);
+    --text: #eaf0ff;
+    --muted: rgba(234,240,255,0.72);
+    --line: rgba(255,255,255,0.14);
+    --accent: #4fb6ff;
+    --good: #51d88a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: radial-gradient(1200px 600px at 10% 0%, rgba(79,182,255,0.16), transparent 60%),
+                radial-gradient(900px 500px at 90% 20%, rgba(81,216,138,0.12), transparent 60%),
+                var(--bg);
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 18px 14px 28px;
+  }
+  header {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    margin: 0;
+  }
+  .subtitle {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .top-actions {
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+  }
+  .pill {
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.05);
+    padding: 8px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .btn {
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.08);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    user-select:none;
+  }
+  .btn:active { transform: translateY(1px); }
+  .summaryGrid {
+    display:grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap:10px;
+    margin: 14px 0 16px;
+  }
+  .sumBox {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 10px 12px;
+  }
+  .sumLabel {
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .sumValue {
+    margin-top: 6px;
+    font-weight: 900;
+    font-size: 16px;
+  }
+  details {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    margin: 10px 0;
+    overflow:hidden;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 12px;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  summary::-webkit-details-marker { display:none; }
+  .sumLeft {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+  }
+  .hotelIcon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: rgba(79,182,255,0.14);
+    border: 1px solid rgba(79,182,255,0.25);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 18px;
+    flex: 0 0 auto;
+  }
+  .hotelName {
+    font-weight: 900;
+    font-size: 14px;
+    line-height: 1.2;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .hotelMeta {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 2px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .chev {
+    color: var(--muted);
+    font-size: 12px;
+    flex:0 0 auto;
+  }
+  .panel {
+    padding: 12px 12px 14px;
+    border-top: 1px solid var(--line);
+  }
+  .item {
+    background: rgba(0,0,0,0.12);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 16px;
+    padding: 10px 10px;
+    margin: 10px 0;
+  }
+  .itemHead {
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .itemTitle {
+    font-weight: 900;
+    font-size: 14px;
+    line-height: 1.25;
+    margin: 0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    min-width:0;
+  }
+  .itemTitle span.name {
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .itemWhen {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  .chips {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top: 10px;
+  }
+  .chip {
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.06);
+    border-radius: 999px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    display:inline-flex;
+    gap:8px;
+    align-items:center;
+  }
+  .links {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top: 10px;
+  }
+  .linkBtn {
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.08);
+    color: var(--text);
+    padding: 9px 10px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 12px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .linkBtn.secondary { background: rgba(255,255,255,0.05); color: var(--muted); }
+  .linkBtn.good { border-color: rgba(81,216,138,0.35); background: rgba(81,216,138,0.10); }
+  .infoLine {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 10px 10px;
+    border: 1px dashed rgba(255,255,255,0.22);
+    border-radius: 14px;
+    margin: 10px 0;
+    word-break: break-word;
+  }
+  .copy { cursor:pointer; }
+  .small {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.35;
+  }
 
-  <style>
-    :root{
-      --bg:#ffffff;
-      --ink:#0f172a;
-      --muted:#64748b;
-      --line:#e2e8f0;
+  @media (max-width: 720px) {
+    .summaryGrid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    header { flex-direction: column; }
+    .top-actions { justify-content:flex-start; }
+  }
 
-      --teal:#0ea5a4;
-      --purple:#7c3aed;
-      --amber:#f59e0b;
-      --soft1:#ecfeff;
-      --soft2:#f3e8ff;
-      --soft3:#fff7ed;
-
-      --chip:#ffffffcc;
-      --danger:#ef4444;
-      --ok:#16a34a;
-      --blue:#3b82f6;
+  /* PRINT / PDF */
+  @media print {
+    :root {
+      --bg: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --card: #ffffff;
+      --card2: #ffffff;
+      --line: #e5e7eb;
     }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      background:var(--bg);
-      color:var(--ink);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+    body {
+      background: #ffffff !important;
+      color: #111827 !important;
     }
-    .page{max-width:1100px;margin:24px auto;padding:18px 18px 28px;}
-    header{
-      border:1px solid var(--line);
-      border-radius:16px;
-      padding:14px 16px;
-      background:linear-gradient(135deg,var(--soft1),var(--soft2));
-      display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+    .btn, .linkBtn.copy, .top-actions .pill { display:none !important; }
+    .wrap { max-width: 100%; padding: 0; }
+    header { margin: 0 0 10px; padding: 0 0 8px; border-bottom: 1px solid var(--line); }
+    .summaryGrid { gap: 8px; }
+    details { break-inside: avoid; }
+    summary { padding: 10px 0; }
+    .panel { padding: 10px 0 0; }
+    .item { break-inside: avoid; background: #fff; border-color: var(--line); }
+    .linkBtn { background:#fff; color:#111827; border-color: var(--line); }
+    a::after {
+      content: " (" attr(href) ")";
+      font-size: 10px;
+      color: #6b7280;
+      word-break: break-all;
     }
-    h1{margin:0;font-size:20px;letter-spacing:.2px}
-    .subtitle{margin:6px 0 0 0;color:var(--muted);font-size:12.5px;line-height:1.35}
-    .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-    .chip{
-      font-size:12px;padding:6px 10px;border-radius:999px;
-      border:1px solid rgba(0,0,0,.06); background:var(--chip);
-      white-space:nowrap;
-    }
-    .chip strong{color:var(--purple)}
-
-    .grid{
-      display:grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap:14px;
-      margin-top:14px;
-      align-items:start;
-    }
-
-    .card{
-      border:1px solid var(--line);
-      border-radius:16px;
-      overflow:hidden;
-      background:#fff;
-      min-width:0;
-    }
-    .head{
-      padding:12px 14px;
-      border-bottom:1px solid var(--line);
-      display:flex;align-items:center;justify-content:space-between;gap:10px;
-    }
-    .head h2{margin:0;font-size:14px;letter-spacing:.2px}
-    .badge{
-      font-size:11px;padding:4px 8px;border-radius:999px;
-      border:1px solid rgba(0,0,0,.06); background:#fff;
-      color:#0f172a;
-      white-space:nowrap;
-    }
-    .body{padding:12px 14px 14px}
-
-    .summary{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:10px;
-    }
-    .sumBox{
-      border:1px solid var(--line);
-      border-radius:14px;
-      padding:12px 12px;
-      background:linear-gradient(135deg,#fff,var(--soft3));
-      min-height:92px;
-    }
-    .sumTitle{margin:0;font-size:12px;color:var(--muted)}
-    .sumValue{margin:6px 0 0 0;font-size:18px;font-weight:800}
-    .sumValue small{font-size:12px;font-weight:600;color:var(--muted)}
-    .danger{color:var(--danger)}
-    .ok{color:var(--ok)}
-    .sectionNote{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.35}
-
-    .divider{height:1px;background:var(--line);margin:12px 0}
-
-    .groupTitle{
-      margin:0 0 10px 0;
-      font-size:13px;font-weight:900;color:#0f172a;
-      display:flex;gap:8px;align-items:center;
-    }
-
-    /* Accordion */
-    details{
-      border:1px solid var(--line);
-      border-radius:14px;
-      overflow:hidden;
-      background:#fff;
-    }
-    details + details{margin-top:10px}
-    summary{
-      list-style:none;
-      cursor:pointer;
-      padding:12px 12px;
-      display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
-      background:linear-gradient(135deg,#fff,var(--soft1));
-      border-bottom:1px solid var(--line);
-    }
-    summary::-webkit-details-marker{display:none}
-    .sumLeft{min-width:0}
-    .sumTitleRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-    .sumTitleRow h3{margin:0;font-size:13.5px;font-weight:900;word-break:break-word}
-    .pill{
-      font-size:11px;padding:4px 8px;border-radius:999px;
-      border:1px solid rgba(0,0,0,.06);
-      background:#fff;
-      color:var(--muted);
-      white-space:nowrap;
-    }
-    .pill.date{color:#0f172a}
-    .pill.city{color:var(--purple)}
-    .pill.count{color:var(--blue)}
-    .sumRight{display:flex;gap:8px;align-items:center;flex:0 0 auto}
-    .chev{font-size:14px;color:var(--muted);transition:transform .15s ease}
-    details[open] .chev{transform:rotate(180deg)}
-
-    .list{display:flex;flex-direction:column;gap:10px;padding:12px}
-    .subhead{
-      margin:0;
-      font-size:12px;
-      color:var(--muted);
-      font-weight:800;
-      letter-spacing:.15px;
-      text-transform:uppercase;
-    }
-
-    .item{
-      border:1px solid var(--line);
-      border-radius:14px;
-      padding:10px 10px;
-      background:#fff;
-      min-width:0;
-    }
-    .row1{
-      display:flex;
-      align-items:flex-start;
-      justify-content:space-between;
-      gap:10px;
-      min-width:0;
-    }
-    .left{
-      display:flex;gap:10px;align-items:flex-start;
-      min-width:0; flex: 1 1 auto;
-    }
-    input[type="checkbox"]{
-      width:18px;height:18px;margin-top:2px;accent-color:var(--teal);
-      flex:0 0 auto;
-    }
-    .title{
-      font-size:13.5px;font-weight:800;line-height:1.2;margin:0;
-      word-break:break-word;
-    }
-    .meta{
-      margin:6px 0 0 0;
-      font-size:12px;color:var(--muted);
-      display:flex;flex-wrap:wrap;gap:8px;
-    }
-    .meta span{
-      padding:4px 8px;border-radius:999px;
-      border:1px solid rgba(0,0,0,.06);
-      background:#fafafa;
-    }
-
-    .right{
-      display:flex;
-      flex-direction:column;
-      gap:8px;
-      align-items:flex-end;
-      flex: 0 0 auto;
-      max-width: 360px;
-    }
-    .money{font-size:12px;color:#0f172a;text-align:right}
-    .money strong{font-size:13px}
-    .money .pending{color:var(--danger);font-weight:800}
-    .money .paid{color:var(--ok);font-weight:800}
-
-    .actions{
-      display:flex;
-      gap:8px;
-      flex-wrap:wrap;
-      justify-content:flex-end;
-    }
-    .btn{
-      font-size:12px;
-      padding:8px 10px;
-      border-radius:10px;
-      border:1px solid rgba(0,0,0,.10);
-      background:#fff;
-      cursor:pointer;
-      text-decoration:none;
-      color:#0f172a;
-      display:inline-flex;
-      gap:6px;
-      align-items:center;
-      user-select:none;
-      line-height:1;
-      white-space:nowrap;
-    }
-    .btn:hover{border-color:rgba(0,0,0,.18)}
-    .btn.copy{border-color: rgba(124,58,237,.35)}
-    .btn.maps{border-color: rgba(14,165,164,.35)}
-    .btn.waze{border-color: rgba(59,130,246,.35)}
-    .btn.uber{border-color: rgba(17,24,39,.22)}
-    .btn.ticket{border-color: rgba(245,158,11,.45)}
-
-    .printHint{
-      margin-top:10px;
-      color:var(--muted);
-      font-size:11.5px;
-      display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
-    }
-
-    /* ✅ Responsive */
-    @media (max-width: 920px){
-      .grid{grid-template-columns:1fr;}
-      .chips{justify-content:flex-start}
-      .right{max-width:none}
-    }
-    @media (max-width: 560px){
-      .page{padding:14px 12px}
-      header{flex-direction:column}
-      h1{font-size:18px}
-
-      /* tarjeta apilada */
-      .row1{flex-direction:column;align-items:stretch}
-      .right{align-items:flex-start}
-      .money{text-align:left}
-
-      /* botones en fila con scroll horizontal */
-      .actions{
-        justify-content:flex-start;
-        flex-wrap:nowrap;
-        overflow-x:auto;
-        -webkit-overflow-scrolling:touch;
-        padding-bottom:2px;
-      }
-      .actions::-webkit-scrollbar{height:6px}
-      .actions::-webkit-scrollbar-thumb{background:rgba(0,0,0,.12);border-radius:999px}
-
-      /* resumen 1 columna */
-      .summary{grid-template-columns:1fr}
-      .badge{white-space:normal}
-      summary{flex-direction:column;align-items:flex-start}
-      .sumRight{width:100%;justify-content:space-between}
-    }
-
-    /* Print */
-    @media print{
-      .page{margin:0;max-width:none;padding:0}
-      header{border-radius:0}
-      .card{break-inside:avoid}
-      .item{break-inside:avoid}
-      .btn{display:none} /* imprime limpio */
-      .printHint{position:fixed;bottom:8px;left:12px;right:12px}
-      a{color:inherit;text-decoration:none}
-      details{break-inside:avoid}
-    }
-  </style>
+  }
+</style>
 </head>
-
 <body>
-  <div class="page">
+  <div class="wrap">
     <header>
       <div>
-        <h1>Viaje Gramado & Canela – Itinerario (Acordeón por hotel)</h1>
-        <p class="subtitle">
-          Acordeón por hotel ✅ • Dentro de cada hotel: primero lo que <b>tiene fecha</b> (ordenado) y luego <b>Sin fecha</b>.
-        </p>
+        <h1 class="title">Itinerario: POA · Gramado · Canela</h1>
+        <p class="subtitle">Checklist rápido con links (Maps / Waze / Uber / Tickets). En impresión/PDF se expanden las secciones y se muestran las URLs.</p>
       </div>
-      <div class="chips">
-        <span class="chip">📍 Ruta: <strong>POA → Gramado → Canela</strong></span>
-        <span class="chip">🗓️ Ordenado por fecha</span>
-        <span class="chip">🗺️ Maps / 🧭 Waze / 🚕 Uber</span>
-        <span class="chip">🖨️ A4</span>
+      <div class="top-actions">
+        <span class="pill" id="countPill">0 actividades</span>
+        <button class="btn" id="expandAllBtn" type="button">📂 Expandir todo</button>
+        <button class="btn" id="collapseAllBtn" type="button">📁 Colapsar</button>
+        <button class="btn" onclick="window.print()" type="button">🖨️ Guardar PDF</button>
       </div>
     </header>
 
-    <div class="grid">
-      <!-- LEFT -->
-      <main class="card">
-        <div class="head">
-          <h2>Plan de visitas</h2>
-          <span class="badge">Tip: toca el hotel para expandir</span>
-        </div>
-
-        <div class="body" id="accordionRoot">
-          <!-- JS render -->
-        </div>
-      </main>
-
-      <!-- RIGHT -->
-      <aside class="card">
-        <div class="head">
-          <h2>Resumen</h2>
-          <span class="badge">auto (según items con costo)</span>
-        </div>
-        <div class="body">
-          <div class="summary">
-            <div class="sumBox">
-              <p class="sumTitle">Total (Price + Transport)</p>
-              <p class="sumValue" id="sum_total">B/.-</p>
-              <div class="sectionNote">Suma de todos los items que tengan costo numérico.</div>
-            </div>
-            <div class="sumBox">
-              <p class="sumTitle">Transporte (solo Transport)</p>
-              <p class="sumValue" id="sum_transport">B/.-</p>
-              <div class="sectionNote">Útil para estimar Uber / gasolina.</div>
-            </div>
-            <div class="sumBox">
-              <p class="sumTitle">Items con fecha</p>
-              <p class="sumValue" id="sum_dated">0</p>
-              <div class="sectionNote">Ya están ordenados por fecha dentro de cada hotel.</div>
-            </div>
-            <div class="sumBox">
-              <p class="sumTitle">Items sin fecha</p>
-              <p class="sumValue" id="sum_undated">0</p>
-              <div class="sectionNote">Quedan como “por definir”.</div>
-            </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="card" style="border-radius:14px;">
-            <div class="head" style="background:linear-gradient(135deg,#fff,var(--soft2));">
-              <h2 style="font-size:13px;margin:0;">Tips rápidos</h2>
-              <span class="badge">útil en ruta</span>
-            </div>
-            <div class="body">
-              <ul style="margin:0;padding-left:18px;color:var(--muted);font-size:12.5px;line-height:1.45">
-                <li>Usa “Copiar nombre” para pegar rápido en Maps/Waze/Uber.</li>
-                <li>Si te sale moneda al pagar: elige <b>BRL</b> (no USD).</li>
-                <li>Al imprimir, los botones se ocultan (queda tipo checklist).</li>
-              </ul>
-            </div>
-          </div>
-
-          <p class="printHint">
-            <span>🖨️ Recomendado: A4 • escala 100% • márgenes predeterminados</span>
-            <span>Fecha: ______ / ______ / ______</span>
-          </p>
-        </div>
-      </aside>
+    <div class="summaryGrid">
+      <div class="sumBox"><div class="sumLabel">Precio</div><div class="sumValue" id="sumPrice">B/.-</div></div>
+      <div class="sumBox"><div class="sumLabel">Transporte</div><div class="sumValue" id="sumTransport">B/.-</div></div>
+      <div class="sumBox"><div class="sumLabel">Pagado</div><div class="sumValue" id="sumPaid">B/.-</div></div>
+      <div class="sumBox"><div class="sumLabel">Total</div><div class="sumValue" id="sumTotal">B/.-</div></div>
     </div>
+
+    <div id="root"></div>
+
+    <div class="small">Tip: en móvil, mantén presionado sobre un nombre para copiarlo. Los botones “📋 Copiar link” usan el portapapeles.</div>
   </div>
 
-  <script>
-    // ---------- Helpers ----------
-    const MONTHS = {
-      "enero":0,"febrero":1,"marzo":2,"abril":3,"mayo":4,"junio":5,
-      "julio":6,"agosto":7,"septiembre":8,"setiembre":8,"octubre":9,"noviembre":10,"diciembre":11
-    };
+<script>
+  const SECTIONS = [{"title": "Hotel - Canoas Parque Hotel - POA", "items": [{"type": "item", "name": "Hotel - Canoas Parque Hotel - POA", "percent": "1.9%", "price": "B/.46.56", "transport": "B/.10.00", "paid": "", "total": "B/.-", "start": "9 Marzo 26 2:00 AM", "end": "", "maps": "https://maps.app.goo.gl/rXbCP4af4VBtz1vc6", "waze": "https://ul.waze.com/ul?venue_id=202376669.2023897762.1439013&overview=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location", "icon": "🏨"}, {"type": "item", "name": "Pórtico de Estância Velha", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "", "end": "", "icon": "🏛️"}, {"type": "item", "name": "Casa da Vovó Restaurant", "percent": "1.0%", "price": "B/.25.00", "transport": "", "paid": "", "total": "", "start": "", "end": "", "maps": "https://maps.app.goo.gl/Pumqi52Y1q2acoFv7", "waze": "https://www.waze.com/live-map/directions/casa-da-vovo-br-116-dois-irmaos?to=place.w.202442208.2024422082.1782469&from=place.w.202376669.2023897762.1439013&utm_medium=lm_share_directions&utm_campaign=default&utm_source=waze_website", "icon": "🍽️"}, {"type": "item", "name": "Park Zoo Sapucaia do Sul", "percent": "0.4%", "price": "B/.10.00", "transport": "", "paid": "", "total": "", "start": "17 Marzo 26 12:00 PM", "end": "", "maps": "https://maps.app.goo.gl/DA85AZBh4Fwugeup9", "icon": "🦁"}]}, {"title": "Hotel - Hotel Vista do Vale - Gramado", "items": [{"type": "item", "name": "Hotel - Hotel Vista do Vale - Gramado", "percent": "5.6%", "price": "B/.134.95", "transport": "B/.40.00", "paid": "", "total": "B/.-", "start": "9 Marzo 26 2:00 PM", "end": "", "maps": "https://maps.app.goo.gl/M4LRnxjF5r5mfC4N9", "waze": "https://ul.waze.com/ul?venue_id=202573282.2025929431.4063413&overview=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Vista%20do%20Vale%20Gramado%22%2C%22addressLine2%22%3A%22Av.%20das%20Hort%C3%AAnsias%2C%202989%2C%20Gramado%20-%20RS%22%2C%22id%22%3A%22ChIJNQCMdWcyGZUR5Tyuyki0z8E%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.373903400000003%2C%22longitude%22%3A-50.8651355%2C%22provider%22%3A%22google_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222&vehicle=10001042", "icon": "🏨"}, {"type": "item", "name": "Almuerzo", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "9 Marzo 26 12:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Entrada Gramado", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "", "end": "", "maps": "https://maps.app.goo.gl/iE4n5phHsLXHrznNA", "icon": "🚪"}, {"type": "item", "name": "Caminata por la ciudad", "percent": "0.4%", "price": "B/.10.00", "transport": "", "paid": "", "total": "", "start": "9 Marzo 26 4:00 PM", "end": "", "icon": "🚶"}, {"type": "item", "name": "Iglesia De San Pedro", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "9 Marzo 26 4:00 PM", "end": "", "maps": "https://maps.app.goo.gl/U8KJ8RjwqPPfhZbJ8", "icon": "⛪"}, {"type": "item", "name": "Cabina telefonica London", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "9 Marzo 26 5:00 PM", "end": "", "maps": "https://maps.app.goo.gl/6M6djjJqd2n8CxwR8", "icon": "☎️"}, {"type": "item", "name": "Praca Major Nicoletti", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "9 Marzo 26 4:30 PM", "end": "", "maps": "https://maps.app.goo.gl/qFsiVmMvtdqRDjYe7", "icon": "🏛️"}, {"type": "item", "name": "Cena", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "9 Marzo 26 6:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Mini Mundo", "percent": "1.7%", "price": "B/.39.95", "transport": "B/.10.00", "paid": "", "total": "", "start": "10 Marzo 26 10:00 AM", "end": "https://ingressos.minimundo.com.br/produto/vitrine/ingressos-minimundo", "maps": "https://maps.app.goo.gl/QdFge9dsVX6Wxw12A", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Mini%20Mundo%22%2C%22addressLine2%22%3A%22R.%20Hor%C3%A1cio%20Cardoso%2C%20291%20-%20Planalto%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%2296f68827-07ce-efed-acc9-7021e0f1ab44%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3843181%2C%22longitude%22%3A-50.875932%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Vista%20do%20Vale%22%2C%22addressLine2%22%3A%22Av.%20Das%20Hort%C3%AAnsias%2C%202989%20-%20Bairro%20Av.%20Central%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%229a238e9c-9aa4-12b2-48c3-1ea63540b566%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3738781%2C%22longitude%22%3A-50.8649773%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222", "icon": "🏰"}, {"type": "item", "name": "Almuerzo", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "10 Marzo 26 12:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Snowland", "percent": "3.0%", "price": "B/.71.72", "transport": "B/.10.00", "paid": "", "total": "B/.71.72", "start": "10 Marzo 26 2:00 PM", "end": "https://www.snowland.com.br/ingressos/", "maps": "https://maps.app.goo.gl/MaXnxZ53kwNdcM1x7", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Snowland%22%2C%22addressLine2%22%3A%22RS-235%20-%20R.%20Linha%20Carazal%2C%209009%2C%20Gramado%20-%20RS%22%2C%22id%22%3A%22ChIJcaXDzoUzGZURQzyhURI3KBo%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.393814199999998%2C%22longitude%22%3A-50.9219863%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Vista%20do%20Vale%22%2C%22addressLine2%22%3A%22Av.%20Das%20Hort%C3%AAnsias%2C%202989%20-%20Bairro%20Av.%20Central%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%229a238e9c-9aa4-12b2-48c3-1ea63540b566%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3738781%2C%22longitude%22%3A-50.8649773%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222", "icon": "❄️"}, {"type": "item", "name": "Cena", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "10 Marzo 26 6:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Garden Park", "percent": "0.0%", "price": "B/.-", "transport": "B/.10.00", "paid": "", "total": "", "start": "11 Marzo 26 9:30 AM", "end": "https://www.gardenparkgramado.com.br/", "maps": "https://maps.app.goo.gl/sNgeYTbDDe4Pm6FW7", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Garden%20Park%20Gramado%22%2C%22addressLine2%22%3A%22Estr.%20Profa.%20Elvira%20Apolo%20Benetti%2C%201699%2C%20Gramado%20-%20RS%22%2C%22id%22%3A%22ChIJw_fntvIvGZURb2u40vSFL1c%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.373726999999995%2C%22longitude%22%3A-50.8528027%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Vista%20do%20Vale%22%2C%22addressLine2%22%3A%22Av.%20Das%20Hort%C3%AAnsias%2C%202989%20-%20Bairro%20Av.%20Central%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%229a238e9c-9aa4-12b2-48c3-1ea63540b566%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3738781%2C%22longitude%22%3A-50.8649773%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222", "icon": "🌿"}, {"type": "item", "name": "Almuerzo", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "11 Marzo 26 12:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Iglesia Do Relogio", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "11 Marzo 26 1:00 PM", "end": "", "maps": "https://maps.app.goo.gl/AB9cJsJq8Gcs4Vms7", "icon": "⛪"}, {"type": "item", "name": "Museum Major Nicoleti", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "11 Marzo 26 2:00 PM", "end": "", "maps": "https://maps.app.goo.gl/KvD33xqfKNaG9NDY7", "icon": "📍"}, {"type": "item", "name": "Lago negro bote", "percent": "0.7%", "price": "B/.16.00", "transport": "B/.10.00", "paid": "", "total": "", "start": "11 Marzo 26 3:00 PM", "end": "", "maps": "https://maps.app.goo.gl/NUC5oGaJrQoNTpRs6", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Lago%20Negro%22%2C%22addressLine2%22%3A%22-%20Tres%20Pinheiros%2C%20Gramado%2C%20Gramado%20-%20RS%22%2C%22id%22%3A%22ChIJPedJ4zkyGZURRaoUSTS33I4%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.394271900000003%2C%22longitude%22%3A-50.8766086%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Vista%20do%20Vale%22%2C%22addressLine2%22%3A%22Av.%20Das%20Hort%C3%AAnsias%2C%202989%20-%20Bairro%20Av.%20Central%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%229a238e9c-9aa4-12b2-48c3-1ea63540b566%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3738781%2C%22longitude%22%3A-50.8649773%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222", "icon": "🛶"}, {"type": "item", "name": "Cena", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "11 Marzo 26 6:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Rua Torta", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "11 Marzo 26 7:00 PM", "end": "", "maps": "https://maps.app.goo.gl/2CMuZy2eoJuJfyw3A", "icon": "🌀"}, {"type": "item", "name": "La fuente de la amor", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "12 Marzo 26 9:00 AM", "end": "", "maps": "https://maps.app.goo.gl/of79bGL5T2GsTXgh7", "icon": "⛲"}, {"type": "item", "name": "Mirante Belvedere Gramado", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "12 Marzo 26 9:00 AM", "end": "", "maps": "https://maps.app.goo.gl/Zx7MRd9Lxzn9e5tw6", "icon": "🔭"}, {"type": "item", "name": "Almuerzo", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "12 Marzo 26 12:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Cena", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "12 Marzo 26 6:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Chocolate Gramadense", "percent": "0.0%", "price": "B/.-", "transport": "B/.10.00", "paid": "", "total": "", "start": "", "end": "", "maps": "https://maps.app.goo.gl/JbsmSbJYq8NBbNDs9", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Chocolate%20Gramadense%22%2C%22addressLine2%22%3A%22R.%20Pref.%20Waldemar%20Frederico%20Weber%2C%20365%20-%20Floresta%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%22a7181c65-cccd-c1b1-2e7f-2a3071c9e994%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3720183%2C%22longitude%22%3A-50.8865413%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Vista%20do%20Vale%22%2C%22addressLine2%22%3A%22Av.%20Das%20Hort%C3%AAnsias%2C%202989%20-%20Bairro%20Av.%20Central%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%229a238e9c-9aa4-12b2-48c3-1ea63540b566%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3738781%2C%22longitude%22%3A-50.8649773%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222", "icon": "🍫"}, {"type": "item", "name": "Expo gramado", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "", "end": "", "icon": "📍"}, {"type": "item", "name": "Praca de etineas", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "", "end": "", "maps": "https://maps.app.goo.gl/qFsiVmMvtdqRDjYe7", "icon": "🏛️"}, {"type": "item", "name": "Jardin Encantado Floribal", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "", "end": "", "maps": "https://maps.app.goo.gl/Pj5N49EMSVditjq5A", "icon": "📍"}, {"type": "item", "name": "Paradouro Florybal", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "", "end": "", "maps": "https://maps.app.goo.gl/1EHHtwgL7cDxfzEP7", "icon": "🧙"}, {"type": "item", "name": "Joaquina Rita Bier Lake", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "", "end": "", "maps": "https://maps.app.goo.gl/chkAHCEqbfuk1y5NA", "icon": "🛶"}, {"type": "item", "name": "Rua Coberta restaurantes", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "", "end": "", "maps": "https://maps.app.goo.gl/ajXdfH7avMUQzySF8", "icon": "🍽️"}]}, {"title": "Hotel - Tissiani Canela", "items": [{"type": "item", "name": "Hotel - Tissiani Canela", "percent": "6.3%", "price": "B/.151.22", "transport": "B/.5.00", "paid": "", "total": "B/.-", "start": "12 Marzo 26 2:00 PM", "end": "", "maps": "https://maps.app.goo.gl/pg6HGdaYmY28satt7", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Pousada%20Golden%20Hills%22%2C%22addressLine2%22%3A%22Rua%20Omar%20Victor%20Veeck%2C%2020%2C%20Canela%20-%20RS%22%2C%22id%22%3A%22ChIJva9uNFPNHpURxUh07NUXQ2s%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.322345499999994%2C%22longitude%22%3A-50.852425800000006%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222&vehicle=10001042", "icon": "🏨"}, {"type": "item", "name": "Estacao campos de canela", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "12 Marzo 26 5:30 PM", "end": "", "maps": "https://maps.app.goo.gl/WtJbrkXTDqtbjuxXA", "icon": "📍"}, {"type": "item", "name": "Asociacao acanálense dos artesao", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "12 Marzo 26 5:30 PM", "end": "", "maps": "https://maps.app.goo.gl/iX5xX6XWf8PpKVhA7", "icon": "📍"}, {"type": "item", "name": "Iglesia de Canela", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "12 Marzo 26 4:00 PM", "end": "", "maps": "https://maps.app.goo.gl/qNuPFGo5iVQdmG3Q6", "icon": "⛪"}, {"type": "item", "name": "Mátria Parque de Flores", "percent": "2.0%", "price": "B/.48.00", "transport": "B/.10.00", "paid": "", "total": "", "start": "12 Marzo 26 5:00 PM", "end": "", "maps": "https://maps.app.goo.gl/9HgxsGsfXGdsgJoF9", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22M%C3%A1tria%20Parque%20de%20Flores%22%2C%22addressLine2%22%3A%22RS-235%2C%20Km%2068%2C%20S%C3%A3o%20Francisco%20de%20Paula%20-%20RS%22%2C%22id%22%3A%22ChIJxfje943XGJURn4gqJPZ1VBM%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.4001704%2C%22longitude%22%3A-50.6407348%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222", "icon": "🌿"}, {"type": "item", "name": "Cena", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "12 Marzo 26 6:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Parque Flor do vale", "percent": "0.3%", "price": "B/.7.78", "transport": "B/.10.00", "paid": "", "total": "", "start": "13 Marzo 26 9:00 AM", "end": "", "maps": "https://maps.app.goo.gl/UH8dnRMTeyTrU9f38", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Alambique%20Flor%20do%20Vale%22%2C%22addressLine2%22%3A%22Linha%20Morro%20Calcado%2C%202830%2C%20Canela%20-%20RS%22%2C%22id%22%3A%2238ab632e-b777-9ae5-a2b3-da26af25045d%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3653857%2C%22longitude%22%3A-50.7689142%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222", "icon": "🌿"}, {"type": "item", "name": "Alpen Park", "percent": "2.2%", "price": "B/.52.54", "transport": "B/.10.00", "paid": "", "total": "B/.52.54", "start": "13 Marzo 26 10:30 AM", "end": "", "maps": "https://maps.app.goo.gl/bKtfcZ8d6JyezXb97", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Alpen%20Park%22%2C%22addressLine2%22%3A%22Rod.%20Arnaldo%20Opptiz%2C%20901%20-%20Bairro%20S%C3%A3o%20Jo%C3%A3o%2C%20Canela%20-%20RS%22%2C%22id%22%3A%226fdf89dc-eb69-35ef-a981-0a1bbdd551ff%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3632056%2C%22longitude%22%3A-50.7876629%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222", "icon": "🎢"}, {"type": "item", "name": "Souvenirs da Roda Canela", "percent": "0.8%", "price": "B/.20.00", "transport": "", "paid": "", "total": "", "start": "13 Marzo 26 6:00 PM", "end": "", "maps": "https://maps.app.goo.gl/fAgoMkUUU4ttUz5V9", "icon": "📍"}, {"type": "item", "name": "Almuerzo", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "13 Marzo 26 12:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Vale dos Dinossauros", "percent": "1.7%", "price": "B/.40.00", "transport": "B/.10.00", "paid": "", "total": "", "start": "14 Marzo 26 9:30 AM", "end": "", "maps": "https://maps.app.goo.gl/TQ9vxhhLaacrb5Y96", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Vale%20dos%20Dinossauros%22%2C%22addressLine2%22%3A%22RS%20466%20-%20Bosque%20Sinoserra%2C%20Canela%20-%20RS%22%2C%22id%22%3A%22ChIJv2pwxHAtGZURaAyIXgOnLv4%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.349528899999996%2C%22longitude%22%3A-50.835139600000005%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222", "icon": "🦖"}, {"type": "item", "name": "Florybal Magic Park Land", "percent": "0.0%", "price": "B/.-", "transport": "B/.-", "paid": "", "total": "", "start": "14 Marzo 26 9:30 AM", "end": "", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Florybal%20Magic%20Park%20Land%22%2C%22addressLine2%22%3A%22rodovia%20rs-466%2C%201630%20-%20Jardim%20dos%20Pinheiros%2C%20Suzana%2C%20Canela%20-%20RS%22%2C%22id%22%3A%2270f5c71a-c847-db58-f0f2-be7b505bad55%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3495275%2C%22longitude%22%3A-50.8326523%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222", "icon": "🧙"}, {"type": "item", "name": "Souvenirs da Roda Canela", "percent": "0.8%", "price": "B/.20.00", "transport": "", "paid": "", "total": "", "start": "14 Marzo 26 3:30 PM", "end": "", "maps": "https://maps.app.goo.gl/fAgoMkUUU4ttUz5V9", "icon": "📍"}, {"type": "item", "name": "Mundo a Vapor - Rueda Grande", "percent": "0.8%", "price": "B/.20.00", "transport": "B/.10.00", "paid": "", "total": "", "start": "14 Marzo 26 5:00 PM", "end": "", "maps": "https://maps.app.goo.gl/vgAZX4myjAa4jkCa6", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Mundo%20a%20Vapor%22%2C%22addressLine2%22%3A%22Av.%20Don%20Luiz%20Guanella%2C%201247%2C%20Canela%20-%20RS%22%2C%22id%22%3A%22c7a07597-33fd-9b1f-86f8-8ac291de91b0%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3610797%2C%22longitude%22%3A-50.8349027%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222", "icon": "🚂"}, {"type": "item", "name": "Space Adventure Canela", "percent": "1.0%", "price": "B/.25.00", "transport": "", "paid": "", "total": "", "start": "14 Marzo 26 4:00 PM", "end": "", "icon": "🚀"}, {"type": "item", "name": "Cena", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "14 Marzo 26 6:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Caminata de noche", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "", "end": "", "icon": "🚶"}, {"type": "item", "name": "Churrascaria Roda de Carroça - Rest", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "", "end": "", "maps": "https://maps.app.goo.gl/9zXyGJ2r7gBhCGvp7", "icon": "🍽️"}, {"type": "item", "name": "The Petit - Rest", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "", "end": "", "maps": "https://maps.app.goo.gl/pmAaXvBGVcE26VrV8", "icon": "🍽️"}]}, {"title": "Hotel - Pousada Golden Hills - Canela", "items": [{"type": "item", "name": "Hotel - Pousada Golden Hills - Canela", "percent": "3.0%", "price": "B/.72.86", "transport": "B/.50.00", "paid": "B/.-", "total": "B/.-", "start": "15 Marzo 26 15:00 PM", "end": "", "maps": "https://maps.app.goo.gl/jCTRGRS1B7cyAm8cA", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Localiza%20Rent%20a%20Car%22%2C%22addressLine2%22%3A%22Av.%20Das%20Hortensias%2C%203985%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%2294de05d1-8bf7-eca2-2634-54f58f8e9c40%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3672908%2C%22longitude%22%3A-50.860449%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Pousada%20Golden%20Hills%20Canela%22%2C%22addressLine2%22%3A%22Rua%20Omar%20Victor%20Veeck%2C%20Canela%20-%20RS%2C%20Brazil%22%2C%22id%22%3A%22ChIJva9uNFPNHpURxUh07NUXQ2s%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.322345499999994%2C%22longitude%22%3A-50.852425800000006%2C%22provider%22%3A%22google_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222", "icon": "🏨"}, {"type": "item", "name": "Caminata por la ciudad Canela", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "15 Marzo 26 9:00 PM", "end": "", "maps": "https://maps.app.goo.gl/pmAaXvBGVcE26VrV8", "icon": "🚶"}, {"type": "item", "name": "Almuerzo", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "15 Marzo 26 12:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Skyglass", "percent": "2.3%", "price": "B/.55.42", "transport": "B/.10.00", "paid": "", "total": "B/.55.42", "start": "15 Marzo 26 1:00 PM", "end": "https://www.civitatis.com/en/canela/ticket-skyglass-canela/?ttdsrc=nav&currency=PAB", "maps": "https://maps.app.goo.gl/YCMgcAB2jKfF24VX7", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Skyglass%20Canela%22%2C%22addressLine2%22%3A%22R.%20Constante%20F%C3%A9lix%20Orsolin%2C%209800%20-%20Caracol%2C%20Canela%20-%20RS%22%2C%22id%22%3A%22ChIJq7mcjHfSHpUR6gjxMGvQ2w0%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.270239300000004%2C%22longitude%22%3A-50.8440975%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Pousada%20Golden%20Hills%20Canela%22%2C%22addressLine2%22%3A%22Rua%20Omar%20Victor%20Veeck%2C%20Canela%20-%20RS%2C%20Brazil%22%2C%22id%22%3A%22ChIJva9uNFPNHpURxUh07NUXQ2s%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.322345499999994%2C%22longitude%22%3A-50.852425800000006%2C%22provider%22%3A%22google_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222", "icon": "🌉"}, {"type": "item", "name": "Cena", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "15 Marzo 26 6:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Off-roading + Hiking at the Caracol Waterfall", "percent": "3.3%", "price": "B/.78.83", "transport": "B/.10.00", "paid": "", "total": "B/.78.83", "start": "16 Marzo 26 8:00 AM", "end": "https://www.civitatis.com/en/canela/offroading-hiking-caracol-waterfall/?_gl=1*td10ww*_up*MQ..*_ga*MTcxNTUwNjcxLjE3NzIzODM4NDY.*_ga_QJQ54CTKPM*czE3NzIzODM4NDUkbzEkZzEkdDE3NzIzODQwMDMkajYwJGwwJGgw*_ga_216706797*czE3NzIzODM4NDckbzEkZzAkdDE3NzIzODQwMDMkajYwJGwwJGgxNjkyNTg5MDQy#details", "maps": "https://maps.app.goo.gl/cmkqEFGkoUZD1UQP7", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Cascata%20do%20Caracol%22%2C%22addressLine2%22%3A%22RS-%20466%2C%20Canela%20-%20RS%22%2C%22id%22%3A%22ChIJUc0Y87vNHpURIrunyPRhLAA%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.310992199999994%2C%22longitude%22%3A-50.8542692%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Pousada%20Golden%20Hills%20Canela%22%2C%22addressLine2%22%3A%22Rua%20Omar%20Victor%20Veeck%2C%20Canela%20-%20RS%2C%20Brazil%22%2C%22id%22%3A%22ChIJva9uNFPNHpURxUh07NUXQ2s%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.322345499999994%2C%22longitude%22%3A-50.852425800000006%2C%22provider%22%3A%22google_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222", "icon": "🏞️"}, {"type": "item", "name": "Almuerzo", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "16 Marzo 26 12:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Parque Bondinhos Canela", "percent": "2.0%", "price": "B/.46.90", "transport": "B/.10.00", "paid": "", "total": "B/.46.90", "start": "16 Marzo 26 2:30 PM", "end": "https://loja.parquesdaserra.com.br/produto/vitrine/Combo_3_atracoes", "maps": "https://maps.app.goo.gl/oFoLV7wSKsdcDEUQ7", "uber": "https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Air%20cable%20cars%20Da%20Serra%20Parks%22%2C%22addressLine2%22%3A%22Canela%20-%20RS%2C%20Brazil%22%2C%22id%22%3A%22ChIJaTfOpl7NHpUR8Ntdlxu6WlA%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.308710400000002%2C%22longitude%22%3A-50.84924170000001%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Pousada%20Golden%20Hills%22%2C%22addressLine2%22%3A%22Rua%20Omar%20Victor%20Veeck%2C%2020%2C%20Canela%20-%20RS%22%2C%22id%22%3A%22ChIJva9uNFPNHpURxUh07NUXQ2s%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.322345499999994%2C%22longitude%22%3A-50.852425800000006%2C%22provider%22%3A%22google_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222", "icon": "🚡"}, {"type": "item", "name": "Cena", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "16 Marzo 26 6:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Almuerzo", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "17 Marzo 26 12:30 PM", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Cena", "percent": "0.0%", "price": "", "transport": "", "paid": "B/.20.00", "total": "", "start": "17 Marzo 26 6:30 PM", "end": "", "icon": "🍽️"}]}, {"title": "Extras", "items": [{"type": "item", "name": "Esenciales", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "B/.-", "start": "", "end": "", "icon": "📍"}, {"type": "item", "name": "Alimentación", "percent": "0.0%", "price": "B/.-", "transport": "", "paid": "", "total": "", "start": "", "end": "", "icon": "🍽️"}, {"type": "item", "name": "Tarjeta debito visa viaje", "percent": "0.6%", "price": "B/.14.21", "transport": "", "paid": "", "total": "B/.14.21", "start": "", "end": "", "icon": "💳"}, {"type": "item", "name": "E-Sim", "percent": "2.9%", "price": "B/.70.00", "transport": "", "paid": "", "total": "", "start": "", "end": "", "icon": "📶"}, {"type": "item", "name": "Otros", "percent": "12.5%", "price": "B/.300.00", "transport": "", "paid": "", "total": "", "start": "", "end": "", "icon": "📦"}, {"type": "item", "name": "Seguro de viaje", "percent": "2.3%", "price": "B/.54.97", "transport": "", "paid": "", "total": "B/.54.97", "start": "", "end": "", "icon": "🛡️"}, {"type": "info", "text": "Codigo de certificado: PAUSD203495533"}, {"type": "info", "text": "correo facturado: jose19.26@outlook.com"}, {"type": "info", "text": "Numero de whatsapp: https://wa.me/34651348695"}, {"type": "info", "text": "Correo emergencia: emergencias@protegetuviaje.com"}]}];
 
-    function parseMoneyToNumber(v){
-      if(!v) return null;
-      const s = String(v).trim();
-      if(s === "B/.-" || s === "-" || s === "") return null;
-      // expects "B/.46.56" or "46.56"
-      const cleaned = s.replace("B/.", "").replace(/,/g, "").trim();
-      const n = Number(cleaned);
-      return Number.isFinite(n) ? n : null;
+  function moneyToNumber(v) {
+    if (!v) return 0;
+    let s = String(v).replace("B/.", "").replace("$","").replaceAll(",", "").trim();
+    if (!s || s === "-" ) return 0;
+    const n = Number(s);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function fmtMoney(n) {
+    try {
+      return "B/." + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    } catch (e) {
+      return "B/." + (Math.round(n*100)/100).toFixed(2);
     }
+  }
 
-    // "9 Marzo 26 2:00 AM" -> Date
-    function parseEsDateTime(s){
-      if(!s) return null;
-      const t = String(s).trim();
-      // try: DD Mes YY HH:MM AM/PM
-      const m = t.match(/^(\d{1,2})\s+([A-Za-zÁÉÍÓÚáéíóúñÑ]+)\s+(\d{2,4})\s+(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
-      if(!m) return null;
-      let [,dd,mon,yy,hh,mm,ampm] = m;
-      dd = Number(dd);
-      mon = mon.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu,"");
-      yy = Number(yy);
-      if(yy < 100) yy = 2000 + yy;
-      hh = Number(hh);
-      mm = Number(mm);
-      ampm = (ampm || "").toUpperCase();
-      if(ampm){
-        if(ampm === "PM" && hh < 12) hh += 12;
-        if(ampm === "AM" && hh === 12) hh = 0;
-      }
-      const month = MONTHS[mon];
-      if(month === undefined) return null;
-      return new Date(yy, month, dd, hh, mm, 0, 0);
-    }
+  function escapeHtml(str) {
+    return String(str)
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
 
-    function fmtMoney(n){
-      if(n === null || n === undefined) return "B/.-";
-      return "B/." + n.toFixed(2);
-    }
+  function buildChip(label, value) {
+    if (!value || value === "B/.-") return "";
+    return `<span class="chip"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</span>`;
+  }
 
-    function copyText(text){
-      if(navigator.clipboard && window.isSecureContext){
-        return navigator.clipboard.writeText(text);
-      }
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus(); ta.select();
-      try{ document.execCommand('copy'); }catch(e){}
-      document.body.removeChild(ta);
-      return Promise.resolve();
-    }
+  function linkButton(kind, url) {
+    if (!url) return "";
+    const meta = {
+      ticket: { text: "🎟️ Ticket", cls: "good" },
+      maps:   { text: "🗺️ Maps", cls: "" },
+      waze:   { text: "🧭 Waze", cls: "" },
+      uber:   { text: "🚕 Uber", cls: "" },
+    }[kind] || { text: "🔗 Link", cls: "" };
+    return `<a class="linkBtn ${meta.cls}" href="${escapeHtml(url)}" target="_blank" rel="noopener">${meta.text}</a>
+            <button class="linkBtn secondary copy" data-copy="${escapeHtml(url)}" type="button">📋 Copiar link</button>`;
+  }
 
-    // ---------- Data ----------
-    // Nota: se mantienen las fechas EXACTAS como en tu data.
-    const HOTELS = [
-      {
-        key:"poa_canoas",
-        city:"POA",
-        name:"Hotel - Canoas Parque Hotel - POA",
-        stay:"9 Marzo 26 2:00 AM",
-        color:"soft1",
-      },
-      {
-        key:"gram_vista",
-        city:"Gramado",
-        name:"Hotel - Hotel Vista do Vale - Gramado",
-        stay:"9 Marzo 26 2:00 PM → 12 Marzo 26 12:00 PM",
-        color:"soft2",
-      },
-      {
-        key:"can_tissiani",
-        city:"Canela",
-        name:"Hotel - Tissiani Canela",
-        stay:"12 Marzo 26 2:00 PM",
-        color:"soft3",
-      },
-      {
-        key:"can_golden",
-        city:"Canela",
-        name:"Hotel - Pousada Golden Hills - Canela",
-        stay:"15 Marzo 26 15:00 PM",
-        color:"soft1",
-      },
-      {
-        key:"extras",
-        city:"Otros",
-        name:"Extras / Sin hotel",
-        stay:"(cosas fuera de hotel o por confirmar)",
-        color:"soft2",
-      }
-    ];
+  function render() {
+    const root = document.getElementById("root");
 
-    const ITEMS = [
-      // --- POA ---
-      {group:"poa_canoas", title:"Hotel - Canoas Parque Hotel - POA", type:"Hotel", date:"9 Marzo 26 2:00 AM", dateEnd:"", price:"B/.46.56", transport:"B/.50.00",
-        maps:"https://maps.app.goo.gl/rXbCP4af4VBtz1vc6",
-        waze:"https://ul.waze.com/ul?venue_id=202376669.2023897762.1439013&overview=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
-      },
-      {group:"poa_canoas", title:"Pórtico de Estância Velha", price:"B/.-"},
-      {group:"poa_canoas", title:"Casa da Vovó Restaurant", price:"B/.25.00",
-        maps:"https://maps.app.goo.gl/Pumqi52Y1q2acoFv7",
-        waze:"https://www.waze.com/live-map/directions/casa-da-vovo-br-116-dois-irmaos?to=place.w.202442208.2024422082.1782469&from=place.w.202376669.2023897762.1439013&utm_medium=lm_share_directions&utm_campaign=default&utm_source=waze_website"
-      },
-      {group:"poa_canoas", title:"Park Zoo Sapucaia do Sul", date:"17 Marzo 26 12:00 PM", price:"B/.10.00",
-        maps:"https://maps.app.goo.gl/DA85AZBh4Fwugeup9"
-      },
+    let count = 0;
+    let sumPrice = 0, sumTransport = 0, sumPaid = 0, sumTotal = 0;
 
+    root.innerHTML = SECTIONS.map((sec, idx) => {
+      const items = sec.items || [];
+      const title = sec.title || "Sección";
+      const isExtras = title === "Extras";
+      const hotelEmoji = isExtras ? "🧾" : "🏨";
 
-      // --- GRAMADO (Hotel stay is dated) ---
-      {group:"gram_vista", title:"Hotel - Hotel Vista do Vale - Gramado", type:"Hotel", date:"9 Marzo 26 2:00 PM", dateEnd:"12 Marzo 26 12:00 PM", price:"B/.134.95", transport:"B/.50.00",
-        maps:"https://maps.app.goo.gl/M4LRnxjF5r5mfC4N9",
-        waze:"https://ul.waze.com/ul?venue_id=202573282.2025929431.4063413&overview=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Vista%20do%20Vale%20Gramado%22%2C%22addressLine2%22%3A%22Av.%20das%20Hort%C3%AAnsias%2C%202989%2C%20Gramado%20-%20RS%22%2C%22id%22%3A%22ChIJNQCMdWcyGZUR5Tyuyki0z8E%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.373903400000003%2C%22longitude%22%3A-50.8651355%2C%22provider%22%3A%22google_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222&vehicle=10001042"
-      },
-      {group:"gram_vista", title:"Caminata por la ciudad", date:"9 Marzo 26 4:00 PM", price:"B/.10.00"},
-      {group:"gram_vista", title:"Iglesia De San Pedro", date:"9 Marzo 26 4:00 PM", price:"B/.-", maps:"https://maps.app.goo.gl/U8KJ8RjwqPPfhZbJ8"},
-      {group:"gram_vista", title:"Praca Major Nicoletti", date:"9 Marzo 26 4:30 PM", price:"B/.-", maps:"https://maps.app.goo.gl/qFsiVmMvtdqRDjYe7"},
-      {group:"gram_vista", title:"Rua Torta", date:"9 Marzo 26 5:00 PM", price:"B/.-", maps:"https://maps.app.goo.gl/2CMuZy2eoJuJfyw3A"},
-      {group:"gram_vista", title:"Cabina telefonica London", date:"9 Marzo 26 5:00 PM", price:"B/.-", maps:"https://maps.app.goo.gl/6M6djjJqd2n8CxwR8"},
-      {group:"gram_vista", title:"Rua Coberta restaurantes", date:"9 Marzo 26 6:00 PM", price:"B/.25.00", maps:"https://maps.app.goo.gl/ajXdfH7avMUQzySF8"},
-      {group:"gram_vista", title:"Snowland", date:"10 Marzo 26 10:00 AM", price:"B/.92.02", transport:"B/.10.00",
-        ticket:"https://www.snowland.com.br/ingressos/",
-        maps:"https://maps.app.goo.gl/MaXnxZ53kwNdcM1x7",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Snowland%22%2C%22addressLine2%22%3A%22RS-235%20-%20R.%20Linha%20Carazal%2C%209009%2C%20Gramado%20-%20RS%22%2C%22id%22%3A%22ChIJcaXDzoUzGZURQzyhURI3KBo%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.393814199999998%2C%22longitude%22%3A-50.9219863%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Vista%20do%20Vale%22%2C%22addressLine2%22%3A%22Av.%20Das%20Hort%C3%AAnsias%2C%202989%20-%20Bairro%20Av.%20Central%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%229a238e9c-9aa4-12b2-48c3-1ea63540b566%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3738781%2C%22longitude%22%3A-50.8649773%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222"
-      },
-      {group:"gram_vista", title:"La fuente de la amor", date:"10 Marzo 26 10:00 AM", price:"B/.10.00", maps:"https://maps.app.goo.gl/of79bGL5T2GsTXgh7"},
-      {group:"gram_vista", title:"Iglesia Do Relogio", date:"11 Marzo 26 9:00 AM", price:"B/.-", maps:"https://maps.app.goo.gl/AB9cJsJq8Gcs4Vms7"},
-      {group:"gram_vista", title:"Mini Mundo", date:"11 Marzo 26 10:00 AM", price:"B/.39.95", transport:"B/.10.00",
-        ticket:"https://ingressos.minimundo.com.br/produto/vitrine/ingressos-minimundo",
-        maps:"https://maps.app.goo.gl/QdFge9dsVX6Wxw12A",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Mini%20Mundo%22%2C%22addressLine2%22%3A%22R.%20Hor%C3%A1cio%20Cardoso%2C%20291%20-%20Planalto%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%2296f68827-07ce-efed-acc9-7021e0f1ab44%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3843181%2C%22longitude%22%3A-50.875932%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Vista%20do%20Vale%22%2C%22addressLine2%22%3A%22Av.%20Das%20Hort%C3%AAnsias%2C%202989%20-%20Bairro%20Av.%20Central%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%229a238e9c-9aa4-12b2-48c3-1ea63540b566%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3738781%2C%22longitude%22%3A-50.8649773%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222"
-      },
-      {group:"gram_vista", title:"Lago negro bote", date:"11 Marzo 26 3:00 PM", price:"B/.16.00", transport:"B/.10.00",
-        maps:"https://maps.app.goo.gl/NUC5oGaJrQoNTpRs6",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Lago%20Negro%22%2C%22addressLine2%22%3A%22-%20Tres%20Pinheiros%2C%20Gramado%2C%20Gramado%20-%20RS%22%2C%22id%22%3A%22ChIJPedJ4zkyGZURRaoUSTS33I4%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.394271900000003%2C%22longitude%22%3A-50.8766086%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Vista%20do%20Vale%22%2C%22addressLine2%22%3A%22Av.%20Das%20Hort%C3%AAnsias%2C%202989%20-%20Bairro%20Av.%20Central%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%229a238e9c-9aa4-12b2-48c3-1ea63540b566%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3738781%2C%22longitude%22%3A-50.8649773%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222"
-      },
-      {group:"gram_vista", title:"Garden Park", date:"12 Marzo 26 9:30 AM", price:"B/.-", transport:"B/.10.00",
-        ticket:"https://www.gardenparkgramado.com.br/",
-        maps:"https://maps.app.goo.gl/sNgeYTbDDe4Pm6FW7",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Garden%20Park%20Gramado%22%2C%22addressLine2%22%3A%22Estr.%20Profa.%20Elvira%20Apolo%20Benetti%2C%201699%2C%20Gramado%20-%20RS%22%2C%22id%22%3A%22ChIJw_fntvIvGZURb2u40vSFL1c%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.373726999999995%2C%22longitude%22%3A-50.8528027%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Vista%20do%20Vale%22%2C%22addressLine2%22%3A%22Av.%20Das%20Hort%C3%AAnsias%2C%202989%20-%20Bairro%20Av.%20Central%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%229a238e9c-9aa4-12b2-48c3-1ea63540b566%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3738781%2C%22longitude%22%3A-50.8649773%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222"
-      },
+      const secCount = items.filter(x => x && x.type === "item").length;
+      count += secCount;
 
-      // Gramado - sin fecha
-      {group:"gram_vista", title:"Chocolate Gramadense", price:"B/.-", transport:"B/.10.00",
-        maps:"https://maps.app.goo.gl/JbsmSbJYq8NBbNDs9",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Chocolate%20Gramadense%22%2C%22addressLine2%22%3A%22R.%20Pref.%20Waldemar%20Frederico%20Weber%2C%20365%20-%20Floresta%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%22a7181c65-cccd-c1b1-2e7f-2a3071c9e994%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3720183%2C%22longitude%22%3A-50.8865413%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Vista%20do%20Vale%22%2C%22addressLine2%22%3A%22Av.%20Das%20Hort%C3%AAnsias%2C%202989%20-%20Bairro%20Av.%20Central%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%229a238e9c-9aa4-12b2-48c3-1ea63540b566%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3738781%2C%22longitude%22%3A-50.8649773%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222"
-      },
-      {group:"gram_vista", title:"Expo gramado", price:"B/.-"},
-      {group:"gram_vista", title:"Mirante Belvedere Gramado", price:"B/.-", maps:"https://maps.app.goo.gl/Zx7MRd9Lxzn9e5tw6"},
-      {group:"gram_vista", title:"Praca de etineas", price:"B/.-", maps:"https://maps.app.goo.gl/qFsiVmMvtdqRDjYe7"},
-      {group:"gram_vista", title:"Jardin Encantado Floribal", price:"B/.-", maps:"https://maps.app.goo.gl/Pj5N49EMSVditjq5A"},
-      {group:"gram_vista", title:"Paradouro Florybal", price:"B/.-", maps:"https://maps.app.goo.gl/1EHHtwgL7cDxfzEP7"},
-      {group:"gram_vista", title:"Entrada Gramado", price:"B/.-", maps:"https://maps.app.goo.gl/iE4n5phHsLXHrznNA"},
-      {group:"gram_vista", title:"Joaquina Rita Bier Lake", price:"B/.-", maps:"https://maps.app.goo.gl/chkAHCEqbfuk1y5NA"},
-      {group:"gram_vista", title:"Museum Major Nicoleti", price:"B/.30.00", maps:"https://maps.app.goo.gl/KvD33xqfKNaG9NDY7"},
-
-      // --- CANELA (Tissiani) ---
-      {group:"can_tissiani", title:"Hotel - Tissiani Canela", type:"Hotel", date:"12 Marzo 26 2:00 PM", price:"B/.151.22", transport:"B/.5.00",
-        maps:"https://maps.app.goo.gl/pg6HGdaYmY28satt7",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Pousada%20Golden%20Hills%22%2C%22addressLine2%22%3A%22Rua%20Omar%20Victor%20Veeck%2C%2020%2C%20Canela%20-%20RS%22%2C%22id%22%3A%22ChIJva9uNFPNHpURxUh07NUXQ2s%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.322345499999994%2C%22longitude%22%3A-50.852425800000006%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222&vehicle=10001042"
-      },
-      {group:"can_tissiani", title:"Iglesia de Canela", date:"12 Marzo 26 4:00 PM", price:"B/.-", maps:"https://maps.app.goo.gl/qNuPFGo5iVQdmG3Q6"},
-      {group:"can_tissiani", title:"Mátria Parque de Flores", date:"12 Marzo 26 5:00 PM", price:"B/.48.00", transport:"B/.10.00",
-        maps:"https://maps.app.goo.gl/9HgxsGsfXGdsgJoF9",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22M%C3%A1tria%20Parque%20de%20Flores%22%2C%22addressLine2%22%3A%22RS-235%2C%20Km%2068%2C%20S%C3%A3o%20Francisco%20de%20Paula%20-%20RS%22%2C%22id%22%3A%22ChIJxfje943XGJURn4gqJPZ1VBM%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.4001704%2C%22longitude%22%3A-50.6407348%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222"
-      },
-      {group:"can_tissiani", title:"Estacao campos de canela", date:"12 Marzo 26 5:30 PM", price:"B/.25.00", maps:"https://maps.app.goo.gl/WtJbrkXTDqtbjuxXA"},
-      {group:"can_tissiani", title:"Asociacao acanálense dos artesao", date:"12 Marzo 26 5:30 PM", price:"B/.-", maps:"https://maps.app.goo.gl/iX5xX6XWf8PpKVhA7"},
-      {group:"can_tissiani", title:"Alpen Park", date:"13 Marzo 26 9:30 AM", price:"B/.54.00", transport:"B/.10.00",
-        maps:"https://maps.app.goo.gl/bKtfcZ8d6JyezXb97",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Alpen%20Park%22%2C%22addressLine2%22%3A%22Rod.%20Arnaldo%20Opptiz%2C%20901%20-%20Bairro%20S%C3%A3o%20Jo%C3%A3o%2C%20Canela%20-%20RS%22%2C%22id%22%3A%226fdf89dc-eb69-35ef-a981-0a1bbdd551ff%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3632056%2C%22longitude%22%3A-50.7876629%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222"
-      },
-      {group:"can_tissiani", title:"Parque Flor do vale", date:"13 Marzo 26 4:00 PM", price:"B/.7.78", transport:"B/.10.00",
-        maps:"https://maps.app.goo.gl/UH8dnRMTeyTrU9f38",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Alambique%20Flor%20do%20Vale%22%2C%22addressLine2%22%3A%22Linha%20Morro%20Calcado%2C%202830%2C%20Canela%20-%20RS%22%2C%22id%22%3A%2238ab632e-b777-9ae5-a2b3-da26af25045d%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3653857%2C%22longitude%22%3A-50.7689142%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222"
-      },
-      {group:"can_tissiani", title:"Souvenirs da Roda Canela", date:"13 Marzo 26 6:00 PM", price:"B/.20.00", maps:"https://maps.app.goo.gl/fAgoMkUUU4ttUz5V9"},
-      {group:"can_tissiani", title:"Vale dos Dinossauros", date:"14 Marzo 26 9:30 AM", price:"B/.40.00", transport:"B/.10.00",
-        maps:"https://maps.app.goo.gl/TQ9vxhhLaacrb5Y96",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Vale%20dos%20Dinossauros%22%2C%22addressLine2%22%3A%22RS%20466%20-%20Bosque%20Sinoserra%2C%20Canela%20-%20RS%22%2C%22id%22%3A%22ChIJv2pwxHAtGZURaAyIXgOnLv4%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.349528899999996%2C%22longitude%22%3A-50.835139600000005%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222"
-      },
-      {group:"can_tissiani", title:"Florybal Magic Park Land", date:"14 Marzo 26 9:30 AM", price:"B/.40.00", transport:"B/.10.00",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Florybal%20Magic%20Park%20Land%22%2C%22addressLine2%22%3A%22rodovia%20rs-466%2C%201630%20-%20Jardim%20dos%20Pinheiros%2C%20Suzana%2C%20Canela%20-%20RS%22%2C%22id%22%3A%2270f5c71a-c847-db58-f0f2-be7b505bad55%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3495275%2C%22longitude%22%3A-50.8326523%22%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222"
-      },
-      {group:"can_tissiani", title:"Space Adventure Canela", date:"14 Marzo 26 4:00 PM", price:"B/.25.00"},
-      {group:"can_tissiani", title:"Mundo a Vapor - Rueda Grande", date:"14 Marzo 26 5:00 PM", price:"B/.20.00", transport:"B/.10.00",
-        maps:"https://maps.app.goo.gl/vgAZX4myjAa4jkCa6",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Mundo%20a%20Vapor%22%2C%22addressLine2%22%3A%22Av.%20Don%20Luiz%20Guanella%2C%201247%2C%20Canela%20-%20RS%22%2C%22id%22%3A%22c7a07597-33fd-9b1f-86f8-8ac291de91b0%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3610797%2C%22longitude%22%3A-50.8349027%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Hotel%20Tissiani%20Canela%22%2C%22addressLine2%22%3A%22R.%20Rodolfo%20Schlieper%2C%20257%20-%20Centro%20-%20Canela%20-%20RS%2C%2095680-000%22%2C%22id%22%3A%2237d425f8-42ed-4bec-dd28-e0610c3b230f%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3650917%2C%22longitude%22%3A-50.817138%2C%22provider%22%3A%22uber_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222"
-      },
-
-      // Canela - sin fecha
-      {group:"can_tissiani", title:"Caminata de noche", price:"B/.-"},
-      {group:"can_tissiani", title:"Churrascaria Roda de Carroça - Rest", price:"B/.25.00", maps:"https://maps.app.goo.gl/9zXyGJ2r7gBhCGvp7"},
-      {group:"can_tissiani", title:"The Petit - Rest", price:"B/.-", maps:"https://maps.app.goo.gl/pmAaXvBGVcE26VrV8"},
-
-      // --- CANELA (Golden Hills) ---
-      {group:"can_golden", title:"Skyglass", date:"15 Marzo 26 1:00 PM", price:"B/.56.52", transport:"B/.10.00",
-        ticket:"https://www.civitatis.com/en/canela/ticket-skyglass-canela/?ttdsrc=nav&currency=PAB",
-        maps:"https://maps.app.goo.gl/YCMgcAB2jKfF24VX7",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Skyglass%20Canela%22%2C%22addressLine2%22%3A%22R.%20Constante%20F%C3%A9lix%20Orsolin%2C%209800%20-%20Caracol%2C%20Canela%20-%20RS%22%2C%22id%22%3A%22ChIJq7mcjHfSHpUR6gjxMGvQ2w0%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.270239300000004%2C%22longitude%22%3A-50.8440975%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Pousada%20Golden%20Hills%20Canela%22%2C%22addressLine2%22%3A%22Rua%20Omar%20Victor%20Veeck%2C%20Canela%20-%20RS%2C%20Brazil%22%2C%22id%22%3A%22ChIJva9uNFPNHpURxUh07NUXQ2s%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.322345499999994%2C%22longitude%22%3A-50.852425800000006%2C%22provider%22%3A%22google_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222"
-      },
-      {group:"can_golden", title:"Hotel - Pousada Golden Hills - Canela", type:"Hotel", date:"15 Marzo 26 15:00 PM", price:"B/.72.86", transport:"B/.5.00",
-        maps:"https://maps.app.goo.gl/jCTRGRS1B7cyAm8cA",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Localiza%20Rent%20a%20Car%22%2C%22addressLine2%22%3A%22Av.%20Das%20Hortensias%2C%203985%20-%20Gramado%20-%20RS%2C%2095670-000%22%2C%22id%22%3A%2294de05d1-8bf7-eca2-2634-54f58f8e9c40%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.3672908%2C%22longitude%22%3A-50.860449%2C%22provider%22%3A%22uber_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Pousada%20Golden%20Hills%20Canela%22%2C%22addressLine2%22%3A%22Rua%20Omar%20Victor%20Veeck%2C%20Canela%20-%20RS%2C%20Brazil%22%2C%22id%22%3A%22ChIJva9uNFPNHpURxUh07NUXQ2s%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.322345499999994%2C%22longitude%22%3A-50.852425800000006%2C%22provider%22%3A%22google_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222"
-      },
-      {group:"can_golden", title:"Cascada del Caracol", date:"16 Marzo 26 8:00 AM", price:"B/.81.08", transport:"B/.10.00",
-        ticket:"https://www.civitatis.com/en/canela/offroading-hiking-caracol-waterfall/?_gl=1*td10ww*_up*MQ..*_ga*MTcxNTUwNjcxLjE3NzIzODM4NDY.*_ga_QJQ54CTKPM*czE3NzIzODM4NDUkbzEkZzEkdDE3NzIzODQwMDMkajYwJGwwJGgw*_ga_216706797*czE3NzIzODM4NDckbzEkZzAkdDE3NzIzODQwMDMkajYwJGwwJGgxNjkyNTg5MDQy#details",
-        maps:"https://maps.app.goo.gl/RMcVph5KftnXF6898",
-        uber:"https://m.uber.com/looking?drop%5B0%5D=%7B%22addressLine1%22%3A%22Cascata%20do%20Caracol%22%2C%22addressLine2%22%3A%22RS-%20466%2C%20Canela%20-%20RS%22%2C%22id%22%3A%22ChIJUc0Y87vNHpURIrunyPRhLAA%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.310992199999994%2C%22longitude%22%3A-50.8542692%2C%22provider%22%3A%22google_places%22%7D&effect=&marketing_vistor_id=1747308e-5601-47df-8859-434187c4e1b5&pickup=%7B%22addressLine1%22%3A%22Pousada%20Golden%20Hills%20Canela%22%2C%22addressLine2%22%3A%22Rua%20Omar%20Victor%20Veeck%2C%20Canela%20-%20RS%2C%20Brazil%22%2C%22id%22%3A%22ChIJva9uNFPNHpURxUh07NUXQ2s%22%2C%22source%22%3A%22SEARCH%22%2C%22latitude%22%3A-29.322345499999994%2C%22longitude%22%3A-50.852425800000006%2C%22provider%22%3A%22google_places%22%7D&uclick_id=b2266b17-9c7a-4be4-b5a1-418279c54222"
-      },
-      {group:"can_golden", title:"Parque Bondinhos Canela", date:"16 Marzo 26 2:00 PM", price:"B/.76.00", transport:"B/.10.00",
-        ticket:"https://loja.parquesdaserra.com.br/produto/vitrine/Combo_3_atracoes",
-        maps:"https://maps.app.goo.gl/oFoLV7wSKsdcDEUQ7"
-      },
-
-      // --- Extras ---
-      
-   
-      // --- Presupuesto / Extras ---
-      {group:"extras", title:"Esenciales", type:"Budget", price:"B/.-"},
-      {group:"extras", title:"Alimentación", type:"Budget", price:"B/.300.00"},
-      {group:"extras", title:"E-Sim", type:"Budget", price:"B/.10.00"},
-      {group:"extras", title:"Otros", type:"Budget", price:"B/.250.00"},
- ];
-
-    // ---------- Render ----------
-    function createItemCard(item){
-      const priceN = parseMoneyToNumber(item.price);
-      const transportN = parseMoneyToNumber(item.transport);
-      const totalN = (priceN ?? 0) + (transportN ?? 0);
-      const hasAnyCost = (priceN !== null) || (transportN !== null);
-
-      const meta = [];
-      if(item.date && item.date.trim()) meta.push(`🕒 ${item.date}${item.dateEnd ? " → " + item.dateEnd : ""}`);
-      if(item.type) meta.push(`🏷️ ${item.type}`);
-      if(transportN !== null) meta.push(`🚗 Transport: ${fmtMoney(transportN)}`);
-
-      const links = [];
-      if(item.ticket) links.push(`<a class="btn ticket" href="${item.ticket}" target="_blank" rel="noopener">🎟️ Ticket</a>`);
-      if(item.maps) links.push(`<a class="btn maps" href="${item.maps}" target="_blank" rel="noopener">🗺️ Maps</a>`);
-      if(item.waze) links.push(`<a class="btn waze" href="${item.waze}" target="_blank" rel="noopener">🧭 Waze</a>`);
-      if(item.uber) links.push(`<a class="btn uber" href="${item.uber}" target="_blank" rel="noopener">🚕 Uber</a>`);
-
-      const moneyLines = [];
-      if(priceN !== null) moneyLines.push(`<div><strong>Price:</strong> ${fmtMoney(priceN)}</div>`);
-      if(transportN !== null) moneyLines.push(`<div><strong>Transport:</strong> ${fmtMoney(transportN)}</div>`);
-      if(hasAnyCost) moneyLines.push(`<div><strong>Total:</strong> ${fmtMoney(totalN)}</div>`);
-      moneyLines.push(`<div class="pending">Pendiente: ${hasAnyCost ? fmtMoney(totalN) : "B/.-"}</div>`);
-
-      return `
-        <div class="item">
-          <div class="row1">
-            <div class="left">
-              <input type="checkbox" />
-              <div>
-                <p class="title">${item.title}</p>
-                ${meta.length ? `<div class="meta">${meta.map(x=>`<span>${x}</span>`).join("")}</div>` : ``}
-              </div>
-            </div>
-            <div class="right">
-              <div class="money">${moneyLines.join("")}</div>
-              <div class="actions">
-                <button class="btn copy" data-copy="${(item.title||"").replace(/"/g,"&quot;")}">📋 Copiar nombre</button>
-                ${links.join("")}
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function render(){
-      const root = document.getElementById("accordionRoot");
-      root.innerHTML = "";
-
-      // totals
-      let total = 0;
-      let transportTotal = 0;
-      let datedCount = 0;
-      let undatedCount = 0;
-
-      // pre-calc counts & totals
-      ITEMS.forEach(it=>{
-        const p = parseMoneyToNumber(it.price);
-        const t = parseMoneyToNumber(it.transport);
-        if(p !== null) total += p;
-        if(t !== null){ total += t; transportTotal += t; }
-        const d = parseEsDateTime(it.date);
-        if(d) datedCount++; else undatedCount++;
-      });
-
-      document.getElementById("sum_total").textContent = fmtMoney(total);
-      document.getElementById("sum_transport").textContent = fmtMoney(transportTotal);
-      document.getElementById("sum_dated").textContent = String(datedCount);
-      document.getElementById("sum_undated").textContent = String(undatedCount);
-
-      // group items
-      const byGroup = {};
-      for(const h of HOTELS) byGroup[h.key] = {dated:[], undated:[]};
-
-      for(const it of ITEMS){
-        const g = byGroup[it.group] ? it.group : "extras";
-        const d = parseEsDateTime(it.date);
-        if(d){
-          byGroup[g].dated.push({...it, _d:d});
-        }else{
-          byGroup[g].undated.push(it);
+      const body = items.map(it => {
+        if (it.type === "info") {
+          return `<div class="infoLine">${escapeHtml(it.text)}</div>`;
         }
-      }
+        sumPrice += moneyToNumber(it.price);
+        sumTransport += moneyToNumber(it.transport);
+        sumPaid += moneyToNumber(it.paid);
+        sumTotal += moneyToNumber(it.total);
 
-      // sort dated by date
-      for(const g of Object.keys(byGroup)){
-        byGroup[g].dated.sort((a,b)=>a._d - b._d);
-      }
+        const when = [it.start, it.end].filter(Boolean).join(" → ");
+        const icon = it.icon || "📍";
+        const titleLine = `<div class="itemTitle"><span aria-hidden="true">${icon}</span><span class="name">${escapeHtml(it.name)}</span></div>`;
 
-      // render accordions (order by hotel list)
-      HOTELS.forEach((h, idx)=>{
-        const g = byGroup[h.key];
-        const count = (g?.dated?.length || 0) + (g?.undated?.length || 0);
+        const chips = [
+          buildChip("Precio", it.price),
+          buildChip("Transporte", it.transport),
+          buildChip("Pagado", it.paid),
+          buildChip("Total", it.total),
+        ].join("");
 
-        const openAttr = idx === 0 ? " open" : "";
-        const datedHtml = (g.dated.length)
-          ? g.dated.map(createItemCard).join("")
-          : `<div class="sectionNote" style="padding:0 12px 12px;">No hay items con fecha en este hotel.</div>`;
-        const undatedHtml = (g.undated.length)
-          ? g.undated.map(createItemCard).join("")
-          : `<div class="sectionNote" style="padding:0 12px 12px;">No hay items sin fecha.</div>`;
+        const links = [
+          linkButton("ticket", it.ticket),
+          linkButton("maps", it.maps),
+          linkButton("waze", it.waze),
+          linkButton("uber", it.uber),
+        ].join("");
 
-        const headerPills = `
-          <span class="pill city">📍 ${h.city}</span>
-          <span class="pill date">🕒 ${h.stay}</span>
-          <span class="pill count">📌 ${count} items</span>
-        `;
-
-        const block = document.createElement("div");
-        block.innerHTML = `
-          <details${openAttr}>
-            <summary>
-              <div class="sumLeft">
-                <div class="sumTitleRow">
-                  <h3>${h.name}</h3>
-                  ${headerPills}
-                </div>
-                <div class="sectionNote" style="margin-top:6px;">Dated primero (ordenado), luego Sin fecha.</div>
+        return `
+          <div class="item">
+            <div class="itemHead">
+              <div>
+                ${titleLine}
+                ${when ? `<div class="itemWhen">🗓️ ${escapeHtml(when)}</div>` : ``}
               </div>
-              <div class="sumRight">
-                <span class="badge">Abrir / cerrar</span>
-                <span class="chev">▾</span>
-              </div>
-            </summary>
-
-            <div class="list">
-              <p class="subhead">Con fecha</p>
-              ${datedHtml}
-              <div class="divider"></div>
-              <p class="subhead">Sin fecha (por definir)</p>
-              ${undatedHtml}
             </div>
-          </details>
+            ${chips ? `<div class="chips">${chips}</div>` : ``}
+            ${links ? `<div class="links">${links}</div>` : ``}
+          </div>
         `;
-        root.appendChild(block.firstElementChild);
-      });
+      }).join("");
 
-      // copy buttons
-      document.querySelectorAll('button[data-copy]').forEach(btn=>{
-        btn.addEventListener('click', async ()=>{
-          const text = btn.getAttribute('data-copy') || '';
-          await copyText(text);
-          const original = btn.textContent;
-          btn.textContent = '✅ Copiado';
-          setTimeout(()=> btn.textContent = original, 900);
-        });
-      });
-    }
+      const meta = isExtras ? "Extras / notas" : `${secCount} items`;
+      return `
+        <details ${idx < 2 ? "open" : ""}>
+          <summary>
+            <div class="sumLeft">
+              <div class="hotelIcon" aria-hidden="true">${hotelEmoji}</div>
+              <div style="min-width:0">
+                <div class="hotelName">${escapeHtml(title)}</div>
+                <div class="hotelMeta">${escapeHtml(meta)}</div>
+              </div>
+            </div>
+            <div class="chev">tap ▾</div>
+          </summary>
+          <div class="panel">${body}</div>
+        </details>
+      `;
+    }).join("");
 
-    render();
-  </script>
+    document.getElementById("countPill").textContent = `${count} actividades`;
+
+    document.getElementById("sumPrice").textContent = fmtMoney(sumPrice);
+    document.getElementById("sumTransport").textContent = fmtMoney(sumTransport);
+    document.getElementById("sumPaid").textContent = fmtMoney(sumPaid);
+    document.getElementById("sumTotal").textContent = fmtMoney(sumTotal);
+
+    // Copy handlers
+    root.querySelectorAll(".copy").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const v = btn.getAttribute("data-copy");
+        try {
+          await navigator.clipboard.writeText(v);
+          btn.textContent = "✅ Copiado";
+          setTimeout(()=> btn.textContent = "📋 Copiar link", 1100);
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = v;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          btn.textContent = "✅ Copiado";
+          setTimeout(()=> btn.textContent = "📋 Copiar link", 1100);
+        }
+      });
+    });
+  }
+
+  function setAll(open) {
+    document.querySelectorAll("details").forEach(d => d.open = open);
+  }
+
+  document.getElementById("expandAllBtn").addEventListener("click", () => setAll(true));
+  document.getElementById("collapseAllBtn").addEventListener("click", () => setAll(false));
+
+  window.addEventListener("beforeprint", () => setAll(true));
+
+  render();
+</script>
 </body>
 </html>
